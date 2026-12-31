@@ -6,12 +6,14 @@ The original Replay Pair decoder sustained **34.64 tokens/s and 219.08 useful GB
 
 ## What the video shows
 
-The 28-run study selected Replay Pair after comparing 14 configurations. It had no native MLX control. The side-by-side replay comes from a separate study on the same Mac. It shows the mean time of each output token after the first, at normal speed, across all 16 pairs in [the timing data](data/gaps.csv) (`Fifth`, arms `native` and `replay_pair`).
+The 28-run study selected Replay Pair after comparing 14 configurations. It had no native MLX control. The film *A weather report, written twice* uses a separate study on the same Mac. It shows the mean time of each output token after the first, at normal speed, across all 16 pairs in [the timing data](data/gaps.csv) (`Fifth`, arms `native` and `replay_pair`).
 
 | Decoder | Time from token 1 to 128 | Pooled tokens/s |
 | --- | ---: | ---: |
 | Native MLX | 5.45 s | 23.29 |
 | Replay Pair | 3.70 s | 34.34 |
+
+The film shows the first three observations from the 4,096-token prompt and replays the first 128 tokens of the model’s report. The excerpt ends mid-sentence at the token limit. On the mean timeline, Replay Pair reached token 128 at 3.698 s. Native MLX had returned token 86 at 3.669 s and would return token 87 at 3.712 s. Each of the 42 birds represents one token in that gap.
 
 Both returned the same 128 tokens in every pair. Replay Pair decoded 47.5% faster in this comparison. A separate stock repeat failed the study's stability check. The [paper](Texel.md#6-replication-and-stock-controls) includes the outlier and the other controls. The 30.3% storage reduction refers to serialized matrix bytes, excluding the original embedding retained for lookup.
 
