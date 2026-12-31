@@ -1,12 +1,12 @@
 # Texel
 
-Texel packs BF16 weights losslessly for MLX on Apple silicon. A Metal kernel restores the weights as it multiplies them, keeping them compressed until the GPU needs them.
+Texel packs BF16 weights losslessly for MLX on Apple silicon. The GPU reads fewer bytes and reconstructs each weight inside the Metal kernel.
 
-https://github.com/user-attachments/assets/4b2f9994-eb69-4229-b8a9-adad367ec0e5
+https://github.com/user-attachments/assets/35ecbbb7-8ef1-42e8-a81b-774065ac04e4
 
-Our **Replay Pair prototype** decoded Qwen2.5-3B-Instruct at **34.64 tokens/s** on an M1 Pro. The video replays a separate study against native MLX.
+The video replays 16 paired runs of Qwen2.5-3B-Instruct on an M1 Pro. Our **Replay Pair prototype** decoded **47.5% faster** than native MLX (34.34 vs 23.29 tokens/s). It reached **34.64 tokens/s** in a separate 28-run study.
 
-This **multi-model package** uses a different decoder. On a 65-token prompt it reached **26.40 tokens/s** versus **23.22** for stock MLX.
+The **multi-model package** uses a different decoder. On a 65-token prompt it reached **26.40 tokens/s** vs **23.22** for stock MLX.
 
 ```sh
 python -m pip install '.[metal]'
