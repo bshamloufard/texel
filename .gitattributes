@@ -1,0 +1,4 @@
+*.pdf binary
+research/*.md text eol=lf
+research/data/*.csv text eol=lf
+research/figures/*.svg text eol=lf
