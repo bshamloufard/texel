@@ -6,7 +6,7 @@ The original Replay Pair decoder sustained **34.64 tokens/s and 219.08 useful GB
 
 ## What the video shows
 
-The 28-run study selected Replay Pair after comparing 14 configurations. It had no native MLX control. The film *A weather report, written twice* uses a separate study on the same Mac. It shows the mean time of each output token after the first, at normal speed, across all 16 pairs in [the timing data](data/gaps.csv) (`Fifth`, arms `native` and `replay_pair`).
+The 28-run study selected Replay Pair from 14 configurations without a native MLX control. [A race to 128 tokens](../README.md#texel) uses [16 paired runs](data/gaps.csv) from a separate study on the same Mac (`Fifth`, arms `native` and `replay_pair`). The video starts the clock at the first token and replays the mean arrival time of each subsequent token at normal speed.
 
 | Decoder | Time from token 1 to 128 | Pooled tokens/s |
 | --- | ---: | ---: |
